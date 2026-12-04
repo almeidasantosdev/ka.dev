@@ -83,6 +83,23 @@ export type Translation = {
     githubUrl: string;
     location: string;
     timezone: string;
+    stage: {
+      browserUrl: string;
+      title: string;
+      live: string;
+      servicesLabel: string;
+      services: { name: string; status: string }[];
+      incidentLabel: string;
+      incidentStatus: string;
+      incidentTitle: string;
+      incidentCauseLabel: string;
+      incidentCause: string;
+      sqlLabel: string;
+      sql: string;
+      phoneEyebrow: string;
+      phoneTitle: string;
+      steps: { label: string; detail: string }[];
+    };
   };
   focus: {
     eyebrow: string;
@@ -293,7 +310,7 @@ export const translations: Record<Language, Translation> = {
         "Microsoft 365",
         "AWS",
       ],
-      cta: "Ver o que opero em produção",
+      cta: "Ver atuação",
       secondaryCta: "Baixar currículo",
       resumeHref: "/resume",
       resumeDownload: "",
@@ -302,6 +319,34 @@ export const translations: Record<Language, Translation> = {
       githubUrl: GITHUB_URL,
       location: "Campina Grande-PB",
       timezone: "Remoto ou presencial",
+      stage: {
+        browserUrl: "sistemas / produção",
+        title: "Sistemas em produção",
+        live: "Monitoramento",
+        servicesLabel: "Serviços",
+        services: [
+          { name: "API", status: "Estável" },
+          { name: "Pagamentos", status: "Estável" },
+          { name: "Banco de dados", status: "Estável" },
+          { name: "Fila", status: "Estável" },
+        ],
+        incidentLabel: "Incidente",
+        incidentStatus: "Resolvido",
+        incidentTitle: "Latência na fila de processamento",
+        incidentCauseLabel: "Causa raiz",
+        incidentCause: "Consulta sem índice em tabela de conciliação",
+        sqlLabel: "Consulta SQL",
+        sql: "SELECT origem, status\n  FROM evento\n WHERE estado = 'pendente'\n GROUP BY origem, status;",
+        phoneEyebrow: "Automação",
+        phoneTitle: "Fluxo com IA generativa",
+        steps: [
+          { label: "Evento recebido", detail: "Solicitação entrou no fluxo" },
+          { label: "Classificação com IA", detail: "Categoria identificada" },
+          { label: "Consulta ao sistema", detail: "Registro localizado" },
+          { label: "Ação automatizada", detail: "Processo executado" },
+          { label: "Registro", detail: "Evento documentado" },
+        ],
+      },
     },
     focus: {
       eyebrow: "01 / Atuação",
@@ -624,7 +669,7 @@ export const translations: Record<Language, Translation> = {
         "Microsoft 365",
         "AWS",
       ],
-      cta: "See what I run in production",
+      cta: "View my work",
       secondaryCta: "Download resume",
       resumeHref: "/resume",
       resumeDownload: "",
@@ -633,6 +678,34 @@ export const translations: Record<Language, Translation> = {
       githubUrl: GITHUB_URL,
       location: "Campina Grande, Brazil",
       timezone: "Remote or on-site",
+      stage: {
+        browserUrl: "systems / production",
+        title: "Production systems",
+        live: "Monitoring",
+        servicesLabel: "Services",
+        services: [
+          { name: "API", status: "Stable" },
+          { name: "Payments", status: "Stable" },
+          { name: "Database", status: "Stable" },
+          { name: "Queue", status: "Stable" },
+        ],
+        incidentLabel: "Incident",
+        incidentStatus: "Resolved",
+        incidentTitle: "Latency in the processing queue",
+        incidentCauseLabel: "Root cause",
+        incidentCause: "Missing index on the reconciliation table",
+        sqlLabel: "SQL query",
+        sql: "SELECT origin, status\n  FROM event\n WHERE state = 'pending'\n GROUP BY origin, status;",
+        phoneEyebrow: "Automation",
+        phoneTitle: "Generative AI flow",
+        steps: [
+          { label: "Event received", detail: "Request entered the flow" },
+          { label: "AI classification", detail: "Category identified" },
+          { label: "System lookup", detail: "Record located" },
+          { label: "Automated action", detail: "Process executed" },
+          { label: "Audit log", detail: "Event recorded" },
+        ],
+      },
     },
     focus: {
       eyebrow: "01 / Focus",

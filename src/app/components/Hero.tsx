@@ -8,7 +8,7 @@ import {
 import { ArrowDownRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Fragment, useRef } from "react";
 import { useTranslation } from "../../i18n/LanguageContext";
-import { BrowserFrame, PhoneFrame } from "./DeviceFrame";
+import { HeroStage } from "./HeroStage";
 
 function splitWords(text: string) {
   return text.split(" ");
@@ -71,8 +71,6 @@ export function Hero() {
   const smoothY = useSpring(my, { stiffness: 120, damping: 18 });
   const rotateX = useTransform(smoothY, [-40, 40], [6, -6]);
   const rotateY = useTransform(smoothX, [-40, 40], [-8, 8]);
-  const phoneX = useTransform(smoothX, [-40, 40], [-10, 10]);
-  const phoneY = useTransform(smoothY, [-40, 40], [-8, 8]);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = stageRef.current?.getBoundingClientRect();
@@ -88,10 +86,10 @@ export function Hero() {
       ref={sectionRef}
       id="topo"
       data-scene="hero"
-      className="relative z-10 min-h-[100svh] flex items-center pt-24 pb-10 px-5 md:px-8 overflow-hidden"
+      className="relative z-10 min-h-[100svh] flex items-center pt-20 md:pt-24 pb-10 px-5 md:px-8 overflow-x-hidden"
     >
-      <div className="ka-container w-full grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center relative">
-        <motion.div style={{ y: copyY }}>
+      <div className="ka-container w-full grid lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] gap-8 lg:gap-x-12 lg:gap-y-0 items-center relative">
+        <motion.div style={{ y: copyY }} className="order-1 min-w-0">
           <motion.div
             className="mb-6"
             initial={{ opacity: 0, x: -16 }}
@@ -109,17 +107,17 @@ export function Hero() {
           </motion.div>
 
           <h1
-            className="ka-display text-[clamp(2.6rem,6.2vw,5.4rem)] text-white mb-4 perspective-[800px]"
+            className="ka-display text-[clamp(2.15rem,9.5vw,5.4rem)] text-white mb-3 md:mb-4 perspective-[800px]"
             style={{ textShadow: "0 0 40px rgba(255,255,255,0.08)" }}
           >
             <BrandLetters text={t.hero.brand} />
           </h1>
 
-          <p className="ka-eyebrow mb-5 text-white/55 max-w-2xl normal-case tracking-wide text-[0.8rem] sm:text-sm">
+          <p className="ka-eyebrow mb-3 md:mb-5 text-white/55 max-w-2xl normal-case tracking-wide text-[0.8rem] sm:text-sm">
             {t.hero.role}
           </p>
 
-          <p className="ka-display text-[clamp(1.55rem,3.8vw,2.7rem)] text-white/90 mb-6 max-w-2xl flex flex-wrap gap-x-2 gap-y-1">
+          <p className="ka-display text-[clamp(1.35rem,6.2vw,2.7rem)] text-white/90 mb-5 md:mb-6 max-w-2xl flex flex-wrap gap-x-2 gap-y-1">
             {headlineWords.map((word, i) => {
               const isAccent = i >= splitWords(t.hero.headline).length;
               const breakBefore = i === splitWords(t.hero.headline).length;
@@ -143,7 +141,42 @@ export function Hero() {
               );
             })}
           </p>
+        </motion.div>
 
+        <motion.div
+          ref={stageRef}
+          onMouseMove={onMove}
+          onMouseLeave={() => {
+            mx.set(0);
+            my.set(0);
+          }}
+          style={{ y: stageY, scale: stageScale }}
+          className="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 relative mx-auto w-full max-w-lg lg:max-w-none perspective-[1200px] py-2 lg:py-0 lg:pb-6"
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          data-cursor="hover"
+          data-cursor-label="Drag"
+        >
+          <motion.div
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+            className="relative"
+          >
+            <HeroStage />
+          </motion.div>
+
+          <div
+            className="pointer-events-none absolute -inset-10 -z-10 rounded-full opacity-80"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(43,91,255,0.35), transparent 62%)",
+              filter: "blur(10px)",
+            }}
+          />
+        </motion.div>
+
+        <motion.div style={{ y: copyY }} className="order-3 lg:col-start-1 min-w-0">
           <motion.p
             className="max-w-xl text-base md:text-lg text-white/60 leading-relaxed mb-6"
             initial={{ opacity: 0, y: 18 }}
@@ -248,54 +281,6 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          ref={stageRef}
-          onMouseMove={onMove}
-          onMouseLeave={() => {
-            mx.set(0);
-            my.set(0);
-          }}
-          style={{ y: stageY, scale: stageScale }}
-          className="relative mx-auto w-full max-w-lg lg:max-w-none perspective-[1200px] pb-10"
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          data-cursor="hover"
-          data-cursor-label="Drag"
-        >
-          <motion.div
-            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-            className="relative"
-          >
-            <div className="ka-media-reveal">
-              <BrowserFrame
-                src="/images/projects/wagoobot/web.png?v=prints"
-                alt="Wagoo web"
-              />
-            </div>
-
-            <motion.div
-              style={{ x: phoneX, y: phoneY }}
-              className="absolute -bottom-6 right-2 md:right-6 z-10 drop-shadow-[0_0_40px_rgba(43,91,255,0.35)]"
-            >
-              <PhoneFrame
-                src="/images/projects/shopwagoo/mobile.png?v=prints"
-                alt="Shopwag mobile"
-                className="rotate-[-7deg]"
-              />
-            </motion.div>
-          </motion.div>
-
-          <div
-            className="pointer-events-none absolute -inset-10 -z-10 rounded-full opacity-80"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(43,91,255,0.35), transparent 62%)",
-              filter: "blur(10px)",
-            }}
-          />
-        </motion.div>
       </div>
     </section>
   );

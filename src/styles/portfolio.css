@@ -826,3 +826,28 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+.ka-browser-screen--content {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.ka-phone-screen--content {
+  background: #060a12;
+}
+
+.ka-phone--hero {
+  width: 176px;
+}
+
+@media (min-width: 480px) {
+  .ka-phone--hero {
+    width: 200px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ka-phone--hero {
+    width: 200px;
+  }
+}
