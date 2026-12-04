@@ -57,6 +57,8 @@ export type Translation = {
     loading: string;
   };
   nav: {
+    focus: string;
+    ai: string;
     work: string;
     stats: string;
     trajectory: string;
@@ -67,15 +69,38 @@ export type Translation = {
   hero: {
     brand: string;
     eyebrow: string;
+    role: string;
     headline: string;
     headlineAccent: string;
     summary: string;
+    chips: string[];
     cta: string;
     secondaryCta: string;
     resumeHref: string;
     resumeDownload: string;
+    contactCta: string;
+    linkedinUrl: string;
+    githubUrl: string;
     location: string;
     timezone: string;
+  };
+  focus: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    cards: { id: string; title: string; kicker: string; items: string[]; proof: string }[];
+  };
+  ai: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stepLabel: string;
+    steps: { label: string; detail: string }[];
+    resilienceTitle: string;
+    resilience: string[];
+    roadmapLabel: string;
+    roadmap: string;
+    caseLink: string;
   };
   work: {
     eyebrow: string;
@@ -125,16 +150,33 @@ export type Translation = {
 
 const sharedWorkCasesPt: WorkCase[] = [
   {
+    id: "wagoobot",
+    name: "Wagoo",
+    role: "SaaS · Agente de IA no WhatsApp",
+    year: "2026",
+    summary:
+      "SaaS para espaços de atendimento, em produção. A agenda entra pelo WhatsApp: um agente de IA com Gemini entende o pedido, confere a agenda e executa o agendamento, com sinal, comissões e painel para a operação.",
+    highlights: [
+      "Agente de IA: classificação de intenção, extração de entidades e saída em JSON estruturado",
+      "Cadeia de modelos reserva e orçamento de tempo por tentativa",
+      "Multi-tenant com RLS no Supabase/PostgreSQL; sinal, comissões e split no mesmo fluxo",
+    ],
+    stack: ["Gemini", "Node.js", "Supabase", "React", "AWS", "Docker"],
+    url: "https://wagoobot.com/",
+    webImage: "/images/projects/wagoobot/web.png?v=prints",
+    mobileImage: "/images/projects/wagoobot/mobile.png?v=prints",
+  },
+  {
     id: "papufy",
     name: "Papufy",
-    role: "Marketplace · Produção",
-    year: "2024",
+    role: "Marketplace · Em produção",
+    year: "2026",
     summary:
-      "Marketplace B2C para serviços locais: conecta oferta e demanda com busca, categorias e anúncios — no ar com domínio próprio, web e mobile no mesmo produto.",
+      "Marketplace B2C de serviços locais, em produção, na web e no mobile: busca por categoria e cidade, anúncios, chat em tempo real, notificações e carteira.",
     highlights: [
-      "Problema de mercado: descoberta e contratação de serviços locais",
-      "API + PostgreSQL sustentando catálogo, busca e fluxos de anúncio",
-      "Aplicação publicada e operando em produção",
+      "Catálogo, busca e fluxos de anúncio apoiados por API e PostgreSQL",
+      "Chat em tempo real, notificações e carteira digital",
+      "Operação e sustentação contínuas do produto no ar",
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     url: "https://papufy.com/",
@@ -142,35 +184,18 @@ const sharedWorkCasesPt: WorkCase[] = [
     mobileImage: "/images/projects/papufy/mobile.png?v=prints",
   },
   {
-    id: "wagoobot",
-    name: "Wagoo",
-    role: "SaaS · Operações",
-    year: "2024–2025",
-    summary:
-      "Plataforma SaaS para espaços de atendimento: agenda via WhatsApp, sinal, comissões e painel operacional — automação de rotina que antes dependia de conversa manual.",
-    highlights: [
-      "Automação de agendamento e atendimento pelo WhatsApp",
-      "Split de pagamentos, sinal e comissões no mesmo fluxo",
-      "Dashboard web/mobile para operação em tempo real",
-    ],
-    stack: ["React", "Node.js", "AWS", "Docker"],
-    url: "https://wagoobot.com/",
-    webImage: "/images/projects/wagoobot/web.png?v=prints",
-    mobileImage: "/images/projects/wagoobot/mobile.png?v=prints",
-  },
-  {
     id: "shopwagoo",
     name: "Shopwag",
     role: "E-commerce · Checkout",
-    year: "2025",
+    year: "2026",
     summary:
-      "Loja com link próprio para o negócio vender online: checkout Pix/cartão e pedidos no painel — vitrine e operação no ar, sem depender de marketplace de terceiros.",
+      "Loja com link próprio para o negócio vender online: checkout Pix/cartão e pedidos no painel, no ar e operada junto com o Wagoo.",
     highlights: [
-      "Storefront publicado com domínio/link dedicado",
+      "Vitrine publicada com link dedicado",
       "Integração de pagamento (Pix e cartão) até o pedido no painel",
       "Experiência mobile alinhada à operação do lojista",
     ],
-    stack: ["React", "TypeScript", "Mercado Pago", "Figma"],
+    stack: ["React", "TypeScript", "Mercado Pago", "Supabase"],
     url: "https://wagoobot.com/",
     webImage: "/images/projects/shopwagoo/web.png?v=prints",
     mobileImage: "/images/projects/shopwagoo/mobile.png?v=prints",
@@ -179,16 +204,33 @@ const sharedWorkCasesPt: WorkCase[] = [
 
 const sharedWorkCasesEn: WorkCase[] = [
   {
+    id: "wagoobot",
+    name: "Wagoo",
+    role: "SaaS · WhatsApp AI agent",
+    year: "2026",
+    summary:
+      "SaaS for service spaces, in production. Booking comes in through WhatsApp: a Gemini-based AI agent understands the request, checks the calendar and runs the booking, with deposits, commissions and an ops dashboard.",
+    highlights: [
+      "AI agent: intent classification, entity extraction and structured JSON output",
+      "Fallback model chain and a per-attempt time budget",
+      "Multi-tenant with RLS on Supabase/PostgreSQL; deposits, commissions and split in one flow",
+    ],
+    stack: ["Gemini", "Node.js", "Supabase", "React", "AWS", "Docker"],
+    url: "https://wagoobot.com/",
+    webImage: "/images/projects/wagoobot/web.png?v=prints",
+    mobileImage: "/images/projects/wagoobot/mobile.png?v=prints",
+  },
+  {
     id: "papufy",
     name: "Papufy",
-    role: "Marketplace · Production",
-    year: "2024",
+    role: "Marketplace · In production",
+    year: "2026",
     summary:
-      "B2C marketplace for local services: matches supply and demand with search, categories, and listings — live on its own domain, web and mobile in one product.",
+      "B2C marketplace for local services, in production on web and mobile: search by category and city, listings, real-time chat, notifications and a wallet.",
     highlights: [
-      "Market problem: discovering and hiring local services",
-      "API + PostgreSQL behind catalog, search, and listing flows",
-      "Application published and running in production",
+      "Catalog, search and listing flows backed by an API and PostgreSQL",
+      "Real-time chat, notifications and a digital wallet",
+      "Ongoing operation and support of the live product",
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     url: "https://papufy.com/",
@@ -196,40 +238,26 @@ const sharedWorkCasesEn: WorkCase[] = [
     mobileImage: "/images/projects/papufy/mobile.png?v=prints",
   },
   {
-    id: "wagoobot",
-    name: "Wagoo",
-    role: "SaaS · Operations",
-    year: "2024–2025",
-    summary:
-      "SaaS for service spaces: WhatsApp booking, deposits, commissions, and an ops dashboard — automation for routines that used to live in manual chat.",
-    highlights: [
-      "WhatsApp-driven booking and customer ops automation",
-      "Payment split, deposits, and commissions in one flow",
-      "Web/mobile dashboard for real-time operations",
-    ],
-    stack: ["React", "Node.js", "AWS", "Docker"],
-    url: "https://wagoobot.com/",
-    webImage: "/images/projects/wagoobot/web.png?v=prints",
-    mobileImage: "/images/projects/wagoobot/mobile.png?v=prints",
-  },
-  {
     id: "shopwagoo",
     name: "Shopwag",
     role: "E-commerce · Checkout",
-    year: "2025",
+    year: "2026",
     summary:
-      "Own-link storefront so the business sells online: Pix/card checkout and orders in the panel — live storefront and ops without a third-party marketplace.",
+      "Own-link storefront so a business can sell online: Pix/card checkout and orders in the panel, live and operated alongside Wagoo.",
     highlights: [
-      "Published storefront with a dedicated link/domain",
+      "Published storefront with a dedicated link",
       "Payment integration (Pix and card) through to the order panel",
-      "Mobile experience aligned with the merchant's ops",
+      "Mobile experience aligned with the merchant's operation",
     ],
-    stack: ["React", "TypeScript", "Mercado Pago", "Figma"],
+    stack: ["React", "TypeScript", "Mercado Pago", "Supabase"],
     url: "https://wagoobot.com/",
     webImage: "/images/projects/shopwagoo/web.png?v=prints",
     mobileImage: "/images/projects/shopwagoo/mobile.png?v=prints",
   },
 ];
+
+const LINKEDIN_URL = "https://linkedin.com/in/almeidasantosdev";
+const GITHUB_URL = "https://github.com/almeidasantosdev";
 
 export const translations: Record<Language, Translation> = {
   pt: {
@@ -238,32 +266,137 @@ export const translations: Record<Language, Translation> = {
       loading: "Preparando o portfólio",
     },
     nav: {
-      work: "Trabalho",
-      stats: "GitHub",
+      focus: "Atuação",
+      ai: "IA aplicada",
+      work: "Produtos",
+      stats: "Código",
       trajectory: "Trajetória",
       contact: "Contato",
       language: "PT",
-      brandTag: "Full Stack Engineer",
+      brandTag: "Sustentação · Engenharia de IA",
     },
     hero: {
       brand: "Kleidson Almeida Santos",
-      eyebrow: "Full Stack · Backend · SaaS em produção",
-      headline: "Projetando plataformas B2B e B2C",
-      headlineAccent: "escaláveis",
+      eyebrow: "Sistemas em produção · IA Generativa",
+      role: "Sustentação de Sistemas e Aplicações | Engenheiro de IA",
+      headline: "Opero sistemas em produção",
+      headlineAccent: "e coloco IA neles.",
       summary:
-        "Engenheiro full stack focado em backends e plataformas SaaS em produção: APIs, PostgreSQL, webhooks financeiros e automações que resolvem operação real. 5+ anos, inglês fluente, aberto a remote US/EU.",
-      cta: "Ver produtos em produção",
-      secondaryCta: "Baixar CV",
-      resumeHref: "/resume/kleidson-almeida-santos-curriculo.pdf",
-      resumeDownload: "Kleidson_Almeida_Santos_Curriculo_PT_backend.pdf",
-      location: "Campina Grande, Brazil",
-      timezone: "Remote · GMT-3",
+        "Mantenho Wagoo, Papufy, 2A Vendas e Shopwag no ar: incidentes, causa raiz, SQL, integrações de pagamento e um agente de IA com Gemini no WhatsApp. No INSS, suporte técnico, Microsoft 365 e rotinas em Python e Shell.",
+      chips: [
+        "SQL",
+        "Protheus",
+        "Python",
+        "IA Generativa",
+        "PostgreSQL",
+        "Node.js",
+        "Microsoft 365",
+        "AWS",
+      ],
+      cta: "Ver o que opero em produção",
+      secondaryCta: "Baixar currículo",
+      resumeHref: "/resume",
+      resumeDownload: "",
+      contactCta: "Falar comigo",
+      linkedinUrl: LINKEDIN_URL,
+      githubUrl: GITHUB_URL,
+      location: "Campina Grande-PB",
+      timezone: "Remoto ou presencial",
+    },
+    focus: {
+      eyebrow: "01 / Atuação",
+      title: "Sistemas que ficam de pé. Com IA onde faz sentido.",
+      subtitle:
+        "Duas frentes que se completam: manter em pé o que está em produção e usar IA generativa para resolver problemas reais de negócio.",
+      cards: [
+        {
+          id: "ops",
+          title: "Sustentação e operação",
+          kicker: "Suporte N2/N3 · Incidentes · Causa raiz",
+          items: [
+            "Monitoramento, tratamento de incidentes e análise de causa raiz",
+            "Deploys e manutenção de produtos SaaS/B2B em produção",
+            "Suporte a clientes B2B, com diagnóstico direto no ambiente de produção",
+            "SQL (PostgreSQL e SQL Server) para consulta, diagnóstico e correção de dados",
+            "Chamados no GLPI, Microsoft 365, backups e gestão de acessos",
+            "ERP TOTVS Protheus: módulos Contábil e Fiscal",
+          ],
+          proof: "Wagoo · Papufy · 2A Vendas · Shopwag · INSS",
+        },
+        {
+          id: "ai",
+          title: "IA aplicada",
+          kicker: "Gemini · Agentes · Saída estruturada",
+          items: [
+            "Agente conversacional com Google Gemini no WhatsApp, em produção",
+            "Classificação de intenção e extração de entidades que disparam ações no backend",
+            "Saída em JSON estruturado, temperatura 0 e injeção dinâmica de contexto",
+            "Cadeia de modelos reserva e orçamento de tempo por tentativa",
+            "Em desenvolvimento: base de conhecimento por loja com RAG (embeddings e pgvector no Supabase)",
+          ],
+          proof: "Wagoo · Gemini · Supabase",
+        },
+        {
+          id: "data",
+          title: "Integrações e dados",
+          kicker: "Multi-tenant · Pagamentos · Webhooks",
+          items: [
+            "Multi-tenant com isolamento por RLS (Row Level Security) no Supabase/PostgreSQL",
+            "Cinco gateways de pagamento: Asaas, PagBank, Mercado Pago, Pagar.me e Stripe Connect",
+            "Webhooks idempotentes, padrão Outbox, retentativas, reprocessamento e conciliação",
+            "APIs REST em Node.js, TypeScript e Python",
+            "AWS (EC2 e S3), Terraform, Docker e GitHub Actions",
+          ],
+          proof: "Node.js · TypeScript · Python · SQL",
+        },
+      ],
+    },
+    ai: {
+      eyebrow: "02 / IA aplicada",
+      title: "Como o agente do Wagoo entende e age.",
+      subtitle:
+        "O pipeline do agente de IA que atende pelo WhatsApp, em produção. Cada etapa tem um motivo de existir e um plano para quando falha.",
+      stepLabel: "Etapa",
+      steps: [
+        {
+          label: "Mensagem",
+          detail: "O cliente escreve no WhatsApp, em linguagem natural.",
+        },
+        {
+          label: "Contexto",
+          detail:
+            "Injeção dinâmica de histórico, horários ocupados, preços, expediente e vocabulário do nicho.",
+        },
+        {
+          label: "Gemini",
+          detail: "Saída em JSON estruturado, com temperatura 0 para respostas consistentes.",
+        },
+        {
+          label: "Intenção e dados",
+          detail:
+            "Classifica a intenção (agendar, cancelar, remarcar, listar) e extrai data, horário e profissional.",
+        },
+        {
+          label: "Ação",
+          detail: "O backend executa a ação na agenda e responde ao cliente.",
+        },
+      ],
+      resilienceTitle: "Para quando algo falha",
+      resilience: [
+        "Cadeia de modelos reserva",
+        "Orçamento de tempo por tentativa",
+        "Bloqueios e erros tratados sem interromper o atendimento",
+      ],
+      roadmapLabel: "Em desenvolvimento",
+      roadmap:
+        "Base de conhecimento por loja com RAG (embeddings e pgvector no Supabase).",
+      caseLink: "Ver estudo de caso",
     },
     work: {
-      eyebrow: "01 / Selected Work",
-      title: "Produtos reais, no ar.",
+      eyebrow: "03 / Produtos",
+      title: "Sistemas reais, no ar.",
       subtitle:
-        "SaaS e marketplaces em produção — com domínio próprio, integrações de pagamento e operação web + mobile.",
+        "Produtos SaaS e marketplace que eu opero em produção, com pagamentos, integrações e painel de operação.",
       visit: "Abrir produto",
       webLabel: "Web app",
       mobileLabel: "Mobile",
@@ -271,25 +404,28 @@ export const translations: Record<Language, Translation> = {
       cases: sharedWorkCasesPt,
       more: [
         {
+          name: "2A Vendas",
+          url: "https://2avendas.com/",
+          blurb:
+            "CRM B2B para representantes comerciais: comissões, funil e roteamento de pedidos. Supabase e Cloudflare.",
+        },
+        {
           name: "Korven Lab",
           url: "https://korvenlab.com",
-          blurb: "Lab de SaaS multi-tenant, pagamentos e engenharia em produção",
+          blurb: "Produtos SaaS multi-tenant com pagamentos, em produção.",
         },
         {
-          name: "2AVendas",
-          url: "https://2avendas.com/",
-          blurb: "CRM B2B para representantes: comissões, funil e roteamento de pedidos",
-        },
-        {
-          name: "INSS Automation",
-          blurb: "Automação e sustentação de infraestrutura crítica em ambiente real",
+          name: "INSS",
+          blurb:
+            "Suporte técnico presencial: Microsoft 365, GLPI, backups e rotinas em Python e Shell.",
         },
       ],
     },
     stats: {
-      eyebrow: "02 / Signal",
-      title: "Código em movimento.",
-      subtitle: "Repositórios recentes em destaque.",
+      eyebrow: "04 / Código",
+      title: "Código que dá para abrir.",
+      subtitle:
+        "Projetos públicos com dados fictícios e estudos de caso dos produtos em produção. O código dos produtos é proprietário.",
       profile: "Ver perfil no GitHub",
       commits: "Estatísticas",
       languages: "Top linguagens",
@@ -297,19 +433,19 @@ export const translations: Record<Language, Translation> = {
     },
     trajectory: {
       title: "De onde venho. Para onde vou.",
-      eyebrow: "03 / Path",
+      eyebrow: "05 / Trajetória",
       educationTitle: "Formação",
       experienceTitle: "Experiência",
-      freelanceTitle: "Autônomo & Freelance",
+      freelanceTitle: "Consultoria / Autônomo",
       education: [
         {
           id: "unifacisa",
           institution: "Unifacisa",
           degree: "Bacharelado em Sistemas de Informação",
-          period: "previsão dez 2026",
+          period: "conclusão 12/2026",
           description:
-            "Formação em desenvolvimento de software, arquitetura de sistemas, banco de dados e engenharia com foco em soluções escaláveis.",
-          tags: ["ARQUITETURA", "SISTEMAS", "BANCO DE DADOS", "ENGENHARIA"],
+            "Formação em desenvolvimento de software, arquitetura de sistemas e banco de dados.",
+          tags: ["SISTEMAS", "BANCO DE DADOS", "ARQUITETURA"],
           active: true,
           logoText: "UF",
         },
@@ -318,50 +454,50 @@ export const translations: Record<Language, Translation> = {
         {
           id: "korven",
           company: "Korven Lab",
-          role: "Lead Full Stack Engineer",
-          period: "dez 2025 — presente · Remote",
+          role: "Engenheiro de IA / Sustentação de Sistemas",
+          period: "mar 2026 — presente · Remoto",
           description:
-            "Arquitetura e escala de produtos cloud multi-tenant SaaS (full stack): webhooks de alta concorrência, Outbox/backoff, PostgreSQL com 54+ migrations zero-downtime e RLS, ledgers financeiros atômicos e integrações Stripe/Asaas/PagBank/Mercado Pago/Pagar.me com HMAC e AES-256-GCM.",
-          tags: ["NODE.JS", "POSTGRESQL", "DISTRIBUTED", "FINTECH", "SECURITY"],
+            "Opero e sustento em produção Wagoo, Papufy, 2A Vendas e Shopwag, com monitoramento, tratamento de incidentes, análise de causa raiz, deploys e manutenção. Suporte a produto SaaS/B2B, arquitetura multi-tenant com RLS no PostgreSQL/Supabase, cinco gateways de pagamento com webhooks idempotentes e Outbox, e o agente de IA do Wagoo com Gemini no WhatsApp.",
+          tags: ["SUSTENTAÇÃO", "SQL", "POSTGRESQL", "IA GENERATIVA", "NODE.JS"],
           active: true,
           imageKey: "korven",
         },
         {
           id: "inss",
           company: "INSS",
-          role: "Infrastructure & Support Engineer · Intern",
-          period: "nov 2025 — presente · Brazil",
+          role: "Estagiário de Infraestrutura e Suporte Técnico",
+          period: "nov 2025 — presente · Presencial",
           description:
-            "Automação em Python e Shell para infraestrutura crítica, disponibilidade de sistemas internos, integridade de backups e protocolos IAM.",
-          tags: ["PYTHON", "SHELL", "IAM", "INFRA", "AUTOMAÇÃO"],
+            "Automação de rotinas com Python e Shell, suporte a Microsoft 365 (Outlook, Teams e OneDrive), chamados no GLPI, verificação de backups, gestão de acessos e incidentes, consultas em SQL Server e atuação no ERP TOTVS Protheus (Contábil e Fiscal).",
+          tags: ["PYTHON", "SHELL", "MICROSOFT 365", "GLPI", "SQL SERVER"],
           active: true,
           imageKey: "inss",
         },
         {
           id: "appen",
           company: "Appen",
-          role: "QA Automation Engineer",
-          period: "jan 2024 — dez 2024 · Remote",
+          role: "Analista de QA / Testes Automatizados",
+          period: "jan 2024 — dez 2024 · Remoto",
           description:
-            "Pipelines E2E com Selenium e Python, maior cobertura de testes e menos defeitos pós-release em times Agile globais.",
+            "Testes automatizados end-to-end com Selenium e Python, identificando edge cases e regressões, em ciclos Agile/Scrum com equipes de outros países.",
           tags: ["SELENIUM", "PYTHON", "QA", "E2E", "AGILE"],
           imageKey: "appen",
         },
       ],
       freelance: {
         id: "freelance",
-        company: "Independent Contractor",
-        role: "Full Stack Engineer",
-        period: "mar 2019 — dez 2023 · Remote",
+        company: "Consultoria / Autônomo",
+        role: "Desenvolvedor de Software",
+        period: "mar 2019 — fev 2026 · Remoto",
         description:
-          "APIs REST e bancos relacionais para clientes enterprise, integrações de pagamento/webhooks com idempotência, e entrega full-lifecycle (cloud, CI/CD, performance) em apps de alta disponibilidade.",
-        tags: ["APIS", "POSTGRESQL", "PAYMENTS", "CI/CD", "SDLC"],
+          "Sites, aplicações SaaS e APIs REST com bancos relacionais: modelagem, consultas SQL, migração de dados de sistemas legados, fluxos de pagamento e webhooks com tratamento de erros e idempotência, além de pipelines de CI/CD.",
+        tags: ["APIS REST", "SQL", "WEBHOOKS", "CI/CD", "MIGRAÇÃO DE DADOS"],
         logoText: "KA",
       },
     },
     certifications: {
-      title: "Credenciais que importam.",
-      eyebrow: "04 / Proof",
+      title: "Credenciais.",
+      eyebrow: "06 / Certificações",
       comingSoon: "Em breve",
       items: [
         {
@@ -372,8 +508,29 @@ export const translations: Record<Language, Translation> = {
           logo: "AI",
         },
         {
+          institution: "AWS",
+          title: "Cloud Quest: Cloud Practitioner",
+          status: "11/2026",
+          statusColor: "green",
+          logo: "AWS",
+        },
+        {
+          institution: "AWS",
+          title: "Security Fundamentals",
+          status: "11/2026",
+          statusColor: "green",
+          logo: "AWS",
+        },
+        {
+          institution: "GOOGLE CLOUD",
+          title: "Cybersecurity",
+          status: "11/2026",
+          statusColor: "green",
+          logo: "GC",
+        },
+        {
           institution: "ENAP",
-          title: "Lei Geral de Proteção de Dados (LGPD)",
+          title: "Introdução à LGPD",
           status: "Ativo",
           statusColor: "green",
           logo: "LGPD",
@@ -381,33 +538,40 @@ export const translations: Record<Language, Translation> = {
       ],
     },
     contact: {
-      eyebrow: "05 / Contato",
-      title: "Próximo projeto?",
+      eyebrow: "07 / Contato",
+      title: "Vamos conversar?",
       subtitle:
-        "Aberto a times que precisam de backend/full stack para SaaS em produção — remote com overlap US/EU.",
+        "Aberto a oportunidades remotas ou presenciais em Campina Grande-PB, em Sustentação de Sistemas, Suporte N2/N3 ou Engenharia de IA.",
       cta: "Falar no WhatsApp",
-      footer: "© 2026 Kleidson Almeida Santos. React · Tailwind · Motion.",
+      footer:
+        "© 2026 Kleidson Almeida Santos · Campina Grande-PB · React · Tailwind · Motion.",
       links: [
         {
           platform: "LinkedIn",
           username: "linkedin.com/in/almeidasantosdev",
-          url: "https://linkedin.com/in/almeidasantosdev",
+          url: LINKEDIN_URL,
         },
         {
           platform: "GitHub",
           username: "github.com/almeidasantosdev",
-          url: "https://github.com/almeidasantosdev",
+          url: GITHUB_URL,
         },
         {
-          platform: "E-mail",
+          platform: "Email",
           username: "almeida@korvenlab.com",
           url: "mailto:almeida@korvenlab.com",
         },
         {
-          platform: "Currículo",
-          username: "Download PDF",
-          url: "/resume/kleidson-almeida-santos-curriculo.pdf",
-          download: "Kleidson_Almeida_Santos_Curriculo_PT_backend.pdf",
+          platform: "Currículo · Sustentação",
+          username: "Baixar PDF",
+          url: "/resume/kleidson-almeida-santos-curriculo-sustentacao.pdf",
+          download: "Kleidson Almeida Santos - Curriculo Sustentacao.pdf",
+        },
+        {
+          platform: "Currículo · Engenheiro de IA",
+          username: "Baixar PDF",
+          url: "/resume/kleidson-almeida-santos-curriculo-engenheiro-ia.pdf",
+          download: "Kleidson Almeida Santos - Curriculo Engenheiro de IA.pdf",
         },
         {
           platform: "WhatsApp",
@@ -423,32 +587,137 @@ export const translations: Record<Language, Translation> = {
       loading: "Preparing the portfolio",
     },
     nav: {
-      work: "Work",
-      stats: "GitHub",
-      trajectory: "Trajectory",
+      focus: "Focus",
+      ai: "Applied AI",
+      work: "Products",
+      stats: "Code",
+      trajectory: "Path",
       contact: "Contact",
       language: "EN",
-      brandTag: "Full Stack Engineer",
+      brandTag: "Support · AI Engineering",
     },
     hero: {
       brand: "Kleidson Almeida Santos",
-      eyebrow: "Full Stack · Backend · Production SaaS",
-      headline: "Designing B2B and B2C",
-      headlineAccent: "scalable platforms",
+      eyebrow: "Production systems · Generative AI",
+      role: "Systems & Application Support | AI Engineer",
+      headline: "I run production systems",
+      headlineAccent: "and put AI to work in them.",
       summary:
-        "Full stack engineer focused on backends and production SaaS: APIs, PostgreSQL, payment webhooks, and automations that solve real operations. 5+ years, fluent English, open to remote US/EU overlap.",
-      cta: "View live products",
+        "I keep Wagoo, Papufy, 2A Vendas and Shopwag running: incidents, root cause, SQL, payment integrations and a Gemini-based AI agent on WhatsApp. At INSS, on-site tech support, Microsoft 365 and Python/Shell routines.",
+      chips: [
+        "SQL",
+        "Protheus",
+        "Python",
+        "Generative AI",
+        "PostgreSQL",
+        "Node.js",
+        "Microsoft 365",
+        "AWS",
+      ],
+      cta: "See what I run in production",
       secondaryCta: "Download resume",
-      resumeHref: "/resume/kleidson-almeida-santos-resume.pdf",
-      resumeDownload: "Kleidson Almeida Santos - Resume.pdf",
+      resumeHref: "/resume",
+      resumeDownload: "",
+      contactCta: "Get in touch",
+      linkedinUrl: LINKEDIN_URL,
+      githubUrl: GITHUB_URL,
       location: "Campina Grande, Brazil",
-      timezone: "Remote · GMT-3",
+      timezone: "Remote or on-site",
+    },
+    focus: {
+      eyebrow: "01 / Focus",
+      title: "Systems that stay up. With AI where it makes sense.",
+      subtitle:
+        "Two sides that complete each other: keeping what is in production running, and using generative AI to solve real business problems.",
+      cards: [
+        {
+          id: "ops",
+          title: "Support and operations",
+          kicker: "L2/L3 support · Incidents · Root cause",
+          items: [
+            "Monitoring, incident handling and root cause analysis",
+            "Deploys and maintenance of SaaS/B2B products in production",
+            "B2B customer support, with diagnosis directly in production",
+            "SQL (PostgreSQL and SQL Server) for queries, diagnosis and data fixes",
+            "GLPI tickets, Microsoft 365, backups and access management",
+            "TOTVS Protheus ERP: Accounting and Tax modules",
+          ],
+          proof: "Wagoo · Papufy · 2A Vendas · Shopwag · INSS",
+        },
+        {
+          id: "ai",
+          title: "Applied AI",
+          kicker: "Gemini · Agents · Structured output",
+          items: [
+            "Conversational agent with Google Gemini on WhatsApp, in production",
+            "Intent classification and entity extraction that trigger backend actions",
+            "Structured JSON output, temperature 0 and dynamic context injection",
+            "Fallback model chain and a per-attempt time budget",
+            "In development: per-store knowledge base with RAG (embeddings and pgvector on Supabase)",
+          ],
+          proof: "Wagoo · Gemini · Supabase",
+        },
+        {
+          id: "data",
+          title: "Integrations and data",
+          kicker: "Multi-tenant · Payments · Webhooks",
+          items: [
+            "Multi-tenant with RLS (Row Level Security) isolation on Supabase/PostgreSQL",
+            "Five payment gateways: Asaas, PagBank, Mercado Pago, Pagar.me and Stripe Connect",
+            "Idempotent webhooks, Outbox pattern, retries, reprocessing and reconciliation",
+            "REST APIs in Node.js, TypeScript and Python",
+            "AWS (EC2 and S3), Terraform, Docker and GitHub Actions",
+          ],
+          proof: "Node.js · TypeScript · Python · SQL",
+        },
+      ],
+    },
+    ai: {
+      eyebrow: "02 / Applied AI",
+      title: "How the Wagoo agent understands and acts.",
+      subtitle:
+        "The pipeline of the AI agent that answers on WhatsApp, in production. Every step has a reason to exist and a plan for when it fails.",
+      stepLabel: "Step",
+      steps: [
+        {
+          label: "Message",
+          detail: "The customer writes on WhatsApp, in natural language.",
+        },
+        {
+          label: "Context",
+          detail:
+            "Dynamic injection of history, busy slots, prices, opening hours and niche vocabulary.",
+        },
+        {
+          label: "Gemini",
+          detail: "Structured JSON output, with temperature 0 for consistent answers.",
+        },
+        {
+          label: "Intent and data",
+          detail:
+            "Classifies the intent (book, cancel, reschedule, list) and extracts date, time and professional.",
+        },
+        {
+          label: "Action",
+          detail: "The backend runs the action on the calendar and replies to the customer.",
+        },
+      ],
+      resilienceTitle: "For when something fails",
+      resilience: [
+        "Fallback model chain",
+        "Per-attempt time budget",
+        "Blocks and errors handled without interrupting the service",
+      ],
+      roadmapLabel: "In development",
+      roadmap:
+        "Per-store knowledge base with RAG (embeddings and pgvector on Supabase).",
+      caseLink: "View case study",
     },
     work: {
-      eyebrow: "01 / Selected Work",
-      title: "Real products, live in production.",
+      eyebrow: "03 / Products",
+      title: "Real systems, live.",
       subtitle:
-        "SaaS and marketplaces online — own domains, payment integrations, and web + mobile ops.",
+        "SaaS and marketplace products I run in production, with payments, integrations and an operations dashboard.",
       visit: "Open product",
       webLabel: "Web app",
       mobileLabel: "Mobile",
@@ -456,45 +725,48 @@ export const translations: Record<Language, Translation> = {
       cases: sharedWorkCasesEn,
       more: [
         {
+          name: "2A Vendas",
+          url: "https://2avendas.com/",
+          blurb:
+            "B2B CRM for sales reps: commissions, funnel and order routing. Supabase and Cloudflare.",
+        },
+        {
           name: "Korven Lab",
           url: "https://korvenlab.com",
-          blurb: "Multi-tenant SaaS lab — payments and production engineering",
+          blurb: "Multi-tenant SaaS products with payments, in production.",
         },
         {
-          name: "2AVendas",
-          url: "https://2avendas.com/",
-          blurb: "B2B CRM for sales reps: commissions, funnel, and order routing",
-        },
-        {
-          name: "INSS Automation",
-          blurb: "Automation and support for critical infrastructure in a live environment",
+          name: "INSS",
+          blurb:
+            "On-site tech support: Microsoft 365, GLPI, backups and Python/Shell routines.",
         },
       ],
     },
     stats: {
-      eyebrow: "02 / Signal",
-      title: "Code in motion.",
-      subtitle: "Recent repositories in focus.",
+      eyebrow: "04 / Code",
+      title: "Code you can open.",
+      subtitle:
+        "Public projects with fictional data and case studies of the production products. The product code is proprietary.",
       profile: "View GitHub profile",
       commits: "Stats",
       languages: "Top languages",
       streak: "Streak",
     },
     trajectory: {
-      title: "Where I’ve been. Where I’m going.",
-      eyebrow: "03 / Path",
+      title: "Where I come from. Where I'm going.",
+      eyebrow: "05 / Path",
       educationTitle: "Education",
       experienceTitle: "Experience",
-      freelanceTitle: "Freelance & Independent",
+      freelanceTitle: "Consulting / Independent",
       education: [
         {
           id: "unifacisa",
           institution: "Unifacisa",
-          degree: "B.S. Information Systems",
-          period: "Expected Dec 2026",
+          degree: "B.S. in Information Systems",
+          period: "completion 12/2026",
           description:
-            "Software development, system architecture, databases, and engineering focused on scalable solutions.",
-          tags: ["ARCHITECTURE", "SYSTEMS", "DATABASES", "ENGINEERING"],
+            "Coursework in software development, systems architecture and databases.",
+          tags: ["SYSTEMS", "DATABASES", "ARCHITECTURE"],
           active: true,
           logoText: "UF",
         },
@@ -503,50 +775,50 @@ export const translations: Record<Language, Translation> = {
         {
           id: "korven",
           company: "Korven Lab",
-          role: "Lead Full Stack Engineer",
-          period: "Dec 2025 — Present · Remote",
+          role: "AI Engineer / Systems Support",
+          period: "Mar 2026 — present · Remote",
           description:
-            "Architected multi-tenant SaaS cloud products end-to-end (full stack): high-volume webhooks, Outbox/backoff messaging, PostgreSQL with 54+ zero-downtime migrations and RLS, atomic financial ledgers, and Stripe/Asaas/PagBank/Mercado Pago/Pagar.me integrations with HMAC and AES-256-GCM.",
-          tags: ["NODE.JS", "POSTGRESQL", "DISTRIBUTED", "FINTECH", "SECURITY"],
+            "I run and support Wagoo, Papufy, 2A Vendas and Shopwag in production, with monitoring, incident handling, root cause analysis, deploys and maintenance. SaaS/B2B product support, multi-tenant architecture with RLS on PostgreSQL/Supabase, five payment gateways with idempotent webhooks and Outbox, and the Wagoo AI agent on WhatsApp with Gemini.",
+          tags: ["SUPPORT", "SQL", "POSTGRESQL", "GENERATIVE AI", "NODE.JS"],
           active: true,
           imageKey: "korven",
         },
         {
           id: "inss",
           company: "INSS",
-          role: "Infrastructure & Support Engineer · Intern",
-          period: "Nov 2025 — Present · Brazil",
+          role: "Infrastructure & Tech Support Intern",
+          period: "Nov 2025 — present · On-site",
           description:
-            "Python and Shell automation for mission-critical infrastructure, internal systems availability, backup integrity, and IAM protocols.",
-          tags: ["PYTHON", "SHELL", "IAM", "INFRA", "AUTOMATION"],
+            "Routine automation with Python and Shell, Microsoft 365 support (Outlook, Teams and OneDrive), GLPI tickets, backup checks, access and incident management, SQL Server queries and work on the TOTVS Protheus ERP (Accounting and Tax).",
+          tags: ["PYTHON", "SHELL", "MICROSOFT 365", "GLPI", "SQL SERVER"],
           active: true,
           imageKey: "inss",
         },
         {
           id: "appen",
           company: "Appen",
-          role: "QA Automation Engineer",
+          role: "QA / Test Automation Analyst",
           period: "Jan 2024 — Dec 2024 · Remote",
           description:
-            "End-to-end Selenium/Python test pipelines that raised coverage and cut post-release defects with global Agile teams.",
+            "End-to-end automated tests with Selenium and Python, finding edge cases and regressions, in Agile/Scrum cycles with teams from other countries.",
           tags: ["SELENIUM", "PYTHON", "QA", "E2E", "AGILE"],
           imageKey: "appen",
         },
       ],
       freelance: {
         id: "freelance",
-        company: "Independent Contractor",
-        role: "Full Stack Engineer",
-        period: "Mar 2019 — Dec 2023 · Remote",
+        company: "Consulting / Independent",
+        role: "Software Developer",
+        period: "Mar 2019 — Feb 2026 · Remote",
         description:
-          "Built resilient REST APIs and relational databases for enterprise clients, payment/webhook pipelines with idempotency, and full SDLC delivery (cloud, CI/CD, performance) for high-availability apps.",
-        tags: ["APIS", "POSTGRESQL", "PAYMENTS", "CI/CD", "SDLC"],
+          "Websites, SaaS applications and REST APIs on relational databases: modeling, SQL queries, legacy data migration, payment flows and webhooks with error handling and idempotency, plus CI/CD pipelines.",
+        tags: ["REST APIS", "SQL", "WEBHOOKS", "CI/CD", "DATA MIGRATION"],
         logoText: "KA",
       },
     },
     certifications: {
-      title: "Credentials that matter.",
-      eyebrow: "04 / Proof",
+      title: "Credentials.",
+      eyebrow: "06 / Certifications",
       comingSoon: "Coming soon",
       items: [
         {
@@ -557,8 +829,29 @@ export const translations: Record<Language, Translation> = {
           logo: "AI",
         },
         {
+          institution: "AWS",
+          title: "Cloud Quest: Cloud Practitioner",
+          status: "11/2026",
+          statusColor: "green",
+          logo: "AWS",
+        },
+        {
+          institution: "AWS",
+          title: "Security Fundamentals",
+          status: "11/2026",
+          statusColor: "green",
+          logo: "AWS",
+        },
+        {
+          institution: "GOOGLE CLOUD",
+          title: "Cybersecurity",
+          status: "11/2026",
+          statusColor: "green",
+          logo: "GC",
+        },
+        {
           institution: "ENAP",
-          title: "Brazilian Data Protection Law (LGPD)",
+          title: "Introduction to Brazil's data protection law (LGPD)",
           status: "Active",
           statusColor: "green",
           logo: "LGPD",
@@ -566,22 +859,23 @@ export const translations: Record<Language, Translation> = {
       ],
     },
     contact: {
-      eyebrow: "05 / Contact",
-      title: "Next build?",
+      eyebrow: "07 / Contact",
+      title: "Let's talk?",
       subtitle:
-        "Open to teams that need backend/full stack for production SaaS — remote with US/EU overlap.",
+        "Open to remote or on-site roles in Campina Grande, Brazil, in Systems Support, L2/L3 Support or AI Engineering.",
       cta: "Chat on WhatsApp",
-      footer: "© 2026 Kleidson Almeida Santos. React · Tailwind · Motion.",
+      footer:
+        "© 2026 Kleidson Almeida Santos · Campina Grande, Brazil · React · Tailwind · Motion.",
       links: [
         {
           platform: "LinkedIn",
           username: "linkedin.com/in/almeidasantosdev",
-          url: "https://linkedin.com/in/almeidasantosdev",
+          url: LINKEDIN_URL,
         },
         {
           platform: "GitHub",
           username: "github.com/almeidasantosdev",
-          url: "https://github.com/almeidasantosdev",
+          url: GITHUB_URL,
         },
         {
           platform: "Email",
@@ -589,10 +883,16 @@ export const translations: Record<Language, Translation> = {
           url: "mailto:almeida@korvenlab.com",
         },
         {
-          platform: "Resume",
+          platform: "Resume · AI Engineer (EN)",
           username: "Download PDF",
-          url: "/resume/kleidson-almeida-santos-resume.pdf",
-          download: "Kleidson Almeida Santos - Resume.pdf",
+          url: "/resume/kleidson-almeida-santos-resume-ai-engineer.pdf",
+          download: "Kleidson Almeida Santos - Resume AI Engineer.pdf",
+        },
+        {
+          platform: "Currículo · Sustentação (PT)",
+          username: "Download PDF",
+          url: "/resume/kleidson-almeida-santos-curriculo-sustentacao.pdf",
+          download: "Kleidson Almeida Santos - Curriculo Sustentacao.pdf",
         },
         {
           platform: "WhatsApp",

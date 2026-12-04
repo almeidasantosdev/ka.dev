@@ -42,6 +42,20 @@ export const SIGNAL_SLIDES: SignalSlide[] = [
     accent: "rgba(49,120,198,0.45)",
   },
   {
+    id: "calendar-beta",
+    sceneId: "gh-ops",
+    repo: "Calendar-Beta",
+    url: "https://github.com/almeidasantosdev/Calendar-Beta",
+    eyebrow: { pt: "Repositório", en: "Repository" },
+    title: { pt: "Calendar Beta", en: "Calendar Beta" },
+    summary: {
+      pt: "Bot de agendamento no WhatsApp, em Node.js. O cliente manda mensagem, o bot confere se o horário está livre no Google Calendar, respeita o expediente e grava ou cancela o compromisso. As conversas e os dados da empresa ficam no Firebase.",
+      en: "A WhatsApp scheduling bot in Node.js. The customer sends a message, the bot checks that the slot is free on Google Calendar, respects working hours and creates or cancels the appointment. Conversations and company data live in Firebase.",
+    },
+    stack: ["Node.js", "WhatsApp", "Google Calendar", "Firebase"],
+    accent: "rgba(232,168,74,0.34)",
+  },
+  {
     id: "wagoo",
     sceneId: "gh-postgres",
     repo: "wagoo",

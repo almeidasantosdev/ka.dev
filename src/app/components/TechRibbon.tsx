@@ -1,16 +1,16 @@
 const ITEMS = [
-  "TypeScript",
-  "React",
-  "Node.js",
-  "AWS",
-  "Docker",
+  "Sustentação de Sistemas",
+  "SQL",
+  "Protheus",
+  "Python",
+  "IA Generativa",
+  "Gemini",
   "PostgreSQL",
-  "SaaS",
-  "UI/UX",
-  "Mobile",
-  "Cloud",
-  "IA",
-  "Vite",
+  "Supabase",
+  "Node.js",
+  "TypeScript",
+  "Microsoft 365",
+  "AWS",
 ];
 
 export function TechRibbon() {

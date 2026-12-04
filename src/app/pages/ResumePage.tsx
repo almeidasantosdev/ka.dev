@@ -4,16 +4,22 @@ import { AtmosphericBackground } from "../components/AtmosphericBackground";
 
 const RESUME_FILES = [
   {
-    href: "/resume/kleidson-almeida-santos-curriculo.pdf",
-    download: "Kleidson_Almeida_Santos_Curriculo_PT_backend.pdf",
-    label: "Currículo — Português",
-    description: "Backend · PDF",
+    href: "/resume/kleidson-almeida-santos-curriculo-sustentacao.pdf",
+    download: "Kleidson Almeida Santos - Curriculo Sustentacao.pdf",
+    label: "Currículo — Sustentação de Sistemas",
+    description: "Português · PDF",
   },
   {
-    href: "/resume/kleidson-almeida-santos-resume.pdf",
-    download: "Kleidson Almeida Santos - Resume.pdf",
-    label: "Resume — English",
-    description: "Backend · PDF",
+    href: "/resume/kleidson-almeida-santos-curriculo-engenheiro-ia.pdf",
+    download: "Kleidson Almeida Santos - Curriculo Engenheiro de IA.pdf",
+    label: "Currículo — Engenheiro de IA",
+    description: "Português · PDF",
+  },
+  {
+    href: "/resume/kleidson-almeida-santos-resume-ai-engineer.pdf",
+    download: "Kleidson Almeida Santos - Resume AI Engineer.pdf",
+    label: "Resume — AI Engineer",
+    description: "English · PDF",
   },
 ] as const;
 

@@ -18,6 +18,8 @@ export function SiteNav() {
   }, []);
 
   const links = [
+    { href: "#atuacao", label: t.nav.focus },
+    { href: "#ia", label: t.nav.ai },
     { href: "#trabalho", label: t.nav.work },
     { href: "#github", label: t.nav.stats },
     { href: "#trajetoria", label: t.nav.trajectory },

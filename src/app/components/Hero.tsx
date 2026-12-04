@@ -5,8 +5,8 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { ArrowDownRight, MapPin } from "lucide-react";
-import { useRef } from "react";
+import { ArrowDownRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Fragment, useRef } from "react";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { BrowserFrame, PhoneFrame } from "./DeviceFrame";
 
@@ -88,7 +88,7 @@ export function Hero() {
       ref={sectionRef}
       id="topo"
       data-scene="hero"
-      className="relative z-10 min-h-[100svh] flex items-center pt-24 pb-12 px-5 md:px-8 overflow-hidden"
+      className="relative z-10 min-h-[100svh] flex items-center pt-24 pb-10 px-5 md:px-8 overflow-hidden"
     >
       <div className="ka-container w-full grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center relative">
         <motion.div style={{ y: copyY }}>
@@ -109,18 +109,24 @@ export function Hero() {
           </motion.div>
 
           <h1
-            className="ka-display text-[clamp(3rem,9vw,6.6rem)] text-white mb-5 perspective-[800px]"
+            className="ka-display text-[clamp(2.6rem,6.2vw,5.4rem)] text-white mb-4 perspective-[800px]"
             style={{ textShadow: "0 0 40px rgba(255,255,255,0.08)" }}
           >
             <BrandLetters text={t.hero.brand} />
           </h1>
 
-          <p className="ka-display text-[clamp(1.55rem,3.8vw,2.7rem)] text-white/90 mb-7 max-w-2xl flex flex-wrap gap-x-2 gap-y-1">
+          <p className="ka-eyebrow mb-5 text-white/55 max-w-2xl normal-case tracking-wide text-[0.8rem] sm:text-sm">
+            {t.hero.role}
+          </p>
+
+          <p className="ka-display text-[clamp(1.55rem,3.8vw,2.7rem)] text-white/90 mb-6 max-w-2xl flex flex-wrap gap-x-2 gap-y-1">
             {headlineWords.map((word, i) => {
               const isAccent = i >= splitWords(t.hero.headline).length;
+              const breakBefore = i === splitWords(t.hero.headline).length;
               return (
+                <Fragment key={`${word}-${i}`}>
+                {breakBefore && <span aria-hidden className="basis-full h-0" />}
                 <motion.span
-                  key={`${word}-${i}`}
                   className={isAccent ? "italic text-white/50" : ""}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -133,12 +139,13 @@ export function Hero() {
                 >
                   {word}
                 </motion.span>
+                </Fragment>
               );
             })}
           </p>
 
           <motion.p
-            className="max-w-xl text-base md:text-lg text-white/60 leading-relaxed mb-10"
+            className="max-w-xl text-base md:text-lg text-white/60 leading-relaxed mb-6"
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.5 }}
@@ -147,18 +154,36 @@ export function Hero() {
             {t.hero.summary}
           </motion.p>
 
+          <motion.ul
+            className="flex flex-wrap gap-2 mb-9 max-w-xl"
+            aria-label="Skills"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            {t.hero.chips.map((chip) => (
+              <li
+                key={chip}
+                className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs md:text-[0.8rem] font-medium tracking-wide text-white/80"
+              >
+                {chip}
+              </li>
+            ))}
+          </motion.ul>
+
           <motion.div
-            className="flex flex-wrap items-center gap-3"
+            className="flex flex-wrap items-center gap-2.5"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.5 }}
             transition={{ duration: 0.5 }}
           >
             <a
-              href="#trabalho"
+              href="#atuacao"
               data-cursor="hover"
               data-cursor-label="Scroll"
-              className="group inline-flex items-center gap-2 rounded-full bg-white text-black px-6 py-3.5 text-sm font-semibold hover:shadow-[0_0_40px_rgba(255,255,255,0.25)] transition-shadow"
+              className="group inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 text-sm font-semibold hover:shadow-[0_0_40px_rgba(255,255,255,0.25)] transition-shadow"
             >
               {t.hero.cta}
               <ArrowDownRight
@@ -168,15 +193,20 @@ export function Hero() {
             </a>
             <a
               href={t.hero.resumeHref}
-              download={t.hero.resumeDownload}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white/80 hover:border-white/50 hover:text-white hover:bg-white/[0.04] transition"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white/80 hover:border-white/50 hover:text-white hover:bg-white/[0.04] transition"
             >
               {t.hero.secondaryCta}
+            </a>
+            <a
+              href="#contato"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--ka-cobalt)] px-5 py-3 text-sm font-semibold text-white hover:brightness-110 hover:shadow-[0_0_28px_rgba(43,91,255,0.45)] transition"
+            >
+              {t.hero.contactCta}
             </a>
           </motion.div>
 
           <motion.div
-            className="mt-12 flex flex-wrap items-center gap-6"
+            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: false, amount: 0.5 }}
@@ -188,9 +218,32 @@ export function Hero() {
                 {t.hero.location} · {t.hero.timezone}
               </span>
             </div>
-            <div className="hidden sm:flex items-center gap-3 text-white/35">
-              <div className="ka-scroll-cue" />
-              <span className="ka-eyebrow text-[10px]">Scroll</span>
+            <div className="flex items-center gap-2">
+              <a
+                href={t.hero.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 transition"
+              >
+                <Linkedin size={16} />
+              </a>
+              <a
+                href={t.hero.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 transition"
+              >
+                <Github size={16} />
+              </a>
+              <a
+                href="mailto:almeida@korvenlab.com"
+                aria-label="Email"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 transition"
+              >
+                <Mail size={16} />
+              </a>
             </div>
           </motion.div>
         </motion.div>

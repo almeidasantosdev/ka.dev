@@ -101,7 +101,7 @@ function PathChapter({
         </p>
       </motion.div>
 
-      <div className="ka-container relative w-full">
+      <div className="ka-container px-5 md:px-0 relative w-full">
         <motion.div
           className={`ka-path-stage relative overflow-hidden ${flip ? "ka-path-stage--flip" : ""}`}
           style={{
@@ -315,7 +315,7 @@ export function Trajectory() {
 
   return (
     <section id="trajetoria" ref={sectionRef} className="ka-path relative">
-      <div className="ka-container pt-[clamp(4.5rem,10vw,7.5rem)] pb-6 md:pb-10">
+      <div className="ka-container px-5 md:px-0 pt-[clamp(4.5rem,10vw,7.5rem)] pb-6 md:pb-10">
         <motion.div
           data-scene="trajetoria"
           initial={{ opacity: 0, y: 28 }}

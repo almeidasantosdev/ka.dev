@@ -6,6 +6,8 @@ import { MagneticCursor } from "./components/MagneticCursor";
 import { SiteNav } from "./components/SiteNav";
 import { Hero } from "./components/Hero";
 import { TechRibbon } from "./components/TechRibbon";
+import { Focus } from "./components/Focus";
+import { AiPipeline } from "./components/AiPipeline";
 import { SelectedWork } from "./components/SelectedWork";
 import { GitHubStats } from "./components/GitHubStats";
 import { Trajectory } from "./components/Trajectory";
@@ -24,6 +26,8 @@ export default function App() {
           <main className="relative z-10">
             <Hero />
             <TechRibbon />
+            <Focus />
+            <AiPipeline />
             <SelectedWork />
             <GitHubStats />
             <Trajectory />

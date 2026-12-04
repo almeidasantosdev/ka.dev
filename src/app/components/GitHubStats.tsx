@@ -94,7 +94,7 @@ export function GitHubStats() {
 
   return (
     <section id="github" className="relative">
-      <div className="ka-container pt-[clamp(4.5rem,10vw,7.5rem)]">
+      <div className="ka-container px-5 md:px-0 pt-[clamp(4.5rem,10vw,7.5rem)]">
         <motion.div
           data-scene="github"
           initial={{ opacity: 0, y: 28 }}
@@ -158,7 +158,7 @@ export function GitHubStats() {
             </motion.div>
 
             <div className="pointer-events-none absolute bottom-8 left-0 right-0 z-10">
-              <div className="ka-container flex items-center justify-between gap-4">
+              <div className="ka-container px-5 md:px-0 flex items-center justify-between gap-4">
                 <p className="ka-eyebrow text-white/45">
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(slides.length).padStart(2, "0")} · {slides[activeIndex]?.repo}
@@ -180,7 +180,7 @@ export function GitHubStats() {
           </div>
         </div>
       ) : (
-        <div className="ka-container space-y-10 md:space-y-14 pb-[clamp(4.5rem,10vw,7.5rem)]">
+        <div className="ka-container px-5 md:px-0 space-y-10 md:space-y-14 pb-[clamp(4.5rem,10vw,7.5rem)]">
           {slides.map((slide, index) => (
             <div key={slide.id} data-scene={slide.sceneId}>
               <RepoSlide

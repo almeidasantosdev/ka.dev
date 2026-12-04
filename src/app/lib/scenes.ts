@@ -1,5 +1,7 @@
 export type SceneId =
   | "hero"
+  | "atuacao"
+  | "ia"
   | "work"
   | "papufy"
   | "wagoobot"
@@ -36,6 +38,22 @@ export const SCENES: Record<SceneId, SceneTheme> = {
     glowAlt: "rgba(255, 255, 255, 0.1)",
     name: "KA",
     ink: "#f7f7f8",
+  },
+  atuacao: {
+    id: "atuacao",
+    bg: "#060a12",
+    glow: "rgba(43, 91, 255, 0.3)",
+    glowAlt: "rgba(255, 255, 255, 0.08)",
+    name: "OPS",
+    ink: "#f7f7f8",
+  },
+  ia: {
+    id: "ia",
+    bg: "#06100f",
+    glow: "rgba(46, 180, 160, 0.3)",
+    glowAlt: "rgba(255, 255, 255, 0.08)",
+    name: "IA",
+    ink: "#eaf8f5",
   },
   work: {
     id: "work",
