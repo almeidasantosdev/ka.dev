@@ -4,12 +4,6 @@ import { AtmosphericBackground } from "../components/AtmosphericBackground";
 
 const RESUME_FILES = [
   {
-    href: "/resume/kleidson-almeida-santos-curriculo-sustentacao.pdf",
-    download: "Kleidson Almeida Santos - Curriculo Sustentacao.pdf",
-    label: "Currículo — Sustentação de Sistemas",
-    description: "Português · PDF",
-  },
-  {
     href: "/resume/kleidson-almeida-santos-curriculo-engenheiro-ia.pdf",
     download: "Kleidson Almeida Santos - Curriculo Engenheiro de IA.pdf",
     label: "Currículo — Engenheiro de IA",
