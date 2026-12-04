@@ -33,7 +33,7 @@ function OpsPanel() {
               transition={{ duration: 0.4, delay: 0.08 * i, ease }}
               className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5"
             >
-              <span className="text-[11px] sm:text-xs text-white/85 truncate">{service.name}</span>
+              <span className="text-[11px] sm:text-xs text-white/85 leading-tight">{service.name}</span>
               <span className="inline-flex items-center gap-1 shrink-0 text-[10px] text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
                 {service.status}
@@ -121,8 +121,8 @@ export function HeroStage() {
   const { t } = useTranslation();
 
   return (
-    <div className="relative pb-24 lg:pb-4 lg:pr-40">
-      <div className="ka-media-reveal">
+    <div className="relative pb-24 lg:pb-4">
+      <div className="ka-media-reveal lg:mr-[13.5rem]">
         <BrowserFrame url={t.hero.stage.browserUrl}>
           <OpsPanel />
         </BrowserFrame>
