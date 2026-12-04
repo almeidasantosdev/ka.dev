@@ -176,7 +176,7 @@ const sharedWorkCasesPt: WorkCase[] = [
     highlights: [
       "Catálogo, busca e fluxos de anúncio apoiados por API e PostgreSQL",
       "Chat em tempo real, notificações e carteira digital",
-      "Operação e sustentação contínuas do produto no ar",
+      "Operação e sustentação contínuas do produto em produção",
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     url: "https://papufy.com/",
@@ -189,7 +189,7 @@ const sharedWorkCasesPt: WorkCase[] = [
     role: "E-commerce · Checkout",
     year: "2026",
     summary:
-      "Loja com link próprio para o negócio vender online: checkout Pix/cartão e pedidos no painel, no ar e operada junto com o Wagoo.",
+      "Loja com link próprio para o negócio vender online: checkout Pix/cartão e pedidos no painel, em produção e operada junto com o Wagoo.",
     highlights: [
       "Vitrine publicada com link dedicado",
       "Integração de pagamento (Pix e cartão) até o pedido no painel",
@@ -230,7 +230,7 @@ const sharedWorkCasesEn: WorkCase[] = [
     highlights: [
       "Catalog, search and listing flows backed by an API and PostgreSQL",
       "Real-time chat, notifications and a digital wallet",
-      "Ongoing operation and support of the live product",
+      "Ongoing operation and support of the product in production",
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     url: "https://papufy.com/",
@@ -243,7 +243,7 @@ const sharedWorkCasesEn: WorkCase[] = [
     role: "E-commerce · Checkout",
     year: "2026",
     summary:
-      "Own-link storefront so a business can sell online: Pix/card checkout and orders in the panel, live and operated alongside Wagoo.",
+      "Own-link storefront so a business can sell online: Pix/card checkout and orders in the panel, in production and operated alongside Wagoo.",
     highlights: [
       "Published storefront with a dedicated link",
       "Payment integration (Pix and card) through to the order panel",
@@ -279,10 +279,10 @@ export const translations: Record<Language, Translation> = {
       brand: "Kleidson Almeida Santos",
       eyebrow: "Sistemas em produção · IA Generativa",
       role: "Sustentação de Sistemas e Aplicações | Engenheiro de IA",
-      headline: "Opero sistemas em produção",
-      headlineAccent: "e coloco IA neles.",
+      headline: "Estabilidade em produção",
+      headlineAccent: "e IA aplicada a problemas reais de negócio.",
       summary:
-        "Mantenho Wagoo, Papufy, 2A Vendas e Shopwag no ar: incidentes, causa raiz, SQL, integrações de pagamento e um agente de IA com Gemini no WhatsApp. No INSS, suporte técnico, Microsoft 365 e rotinas em Python e Shell.",
+        "Mantenho Wagoo, Papufy, 2A Vendas e Shopwag em produção: incidentes, causa raiz, SQL, integrações de pagamento e um agente de IA com Gemini no WhatsApp. No INSS, suporte técnico, Microsoft 365 e rotinas em Python e Shell.",
       chips: [
         "SQL",
         "Protheus",
@@ -305,9 +305,9 @@ export const translations: Record<Language, Translation> = {
     },
     focus: {
       eyebrow: "01 / Atuação",
-      title: "Sistemas que ficam de pé. Com IA onde faz sentido.",
+      title: "Sistemas estáveis em produção. Com IA onde faz sentido.",
       subtitle:
-        "Duas frentes que se completam: manter em pé o que está em produção e usar IA generativa para resolver problemas reais de negócio.",
+        "Duas frentes que se completam: manter em operação o que está em produção e usar IA generativa para resolver problemas reais de negócio.",
       cards: [
         {
           id: "ops",
@@ -394,7 +394,7 @@ export const translations: Record<Language, Translation> = {
     },
     work: {
       eyebrow: "03 / Produtos",
-      title: "Sistemas reais, no ar.",
+      title: "Sistemas reais, em produção.",
       subtitle:
         "Produtos SaaS e marketplace que eu opero em produção, com pagamentos, integrações e painel de operação.",
       visit: "Abrir produto",
@@ -423,7 +423,7 @@ export const translations: Record<Language, Translation> = {
     },
     stats: {
       eyebrow: "04 / Código",
-      title: "Código que dá para abrir.",
+      title: "Repositórios públicos.",
       subtitle:
         "Projetos públicos com dados fictícios e estudos de caso dos produtos em produção. O código dos produtos é proprietário.",
       profile: "Ver perfil no GitHub",
@@ -482,6 +482,16 @@ export const translations: Record<Language, Translation> = {
             "Testes automatizados end-to-end com Selenium e Python, identificando edge cases e regressões, em ciclos Agile/Scrum com equipes de outros países.",
           tags: ["SELENIUM", "PYTHON", "QA", "E2E", "AGILE"],
           imageKey: "appen",
+        },
+        {
+          id: "sagrada",
+          company: "Colégio Sagrada Família",
+          role: "Analista de Infraestrutura e Sistemas de TI",
+          period: "jan 2020 — set 2023 · Arapiraca-AL",
+          description:
+            "Manutenção preventiva e corretiva da infraestrutura de TI, suporte técnico aos usuários e diagnóstico de sistemas, gestão de rede, servidores e sistemas institucionais.",
+          tags: ["INFRAESTRUTURA", "SUPORTE TÉCNICO", "REDES", "SERVIDORES"],
+          logoText: "SF",
         },
       ],
       freelance: {
@@ -600,8 +610,8 @@ export const translations: Record<Language, Translation> = {
       brand: "Kleidson Almeida Santos",
       eyebrow: "Production systems · Generative AI",
       role: "Systems & Application Support | AI Engineer",
-      headline: "I run production systems",
-      headlineAccent: "and put AI to work in them.",
+      headline: "Production stability",
+      headlineAccent: "and AI applied to real business problems.",
       summary:
         "I keep Wagoo, Papufy, 2A Vendas and Shopwag running: incidents, root cause, SQL, payment integrations and a Gemini-based AI agent on WhatsApp. At INSS, on-site tech support, Microsoft 365 and Python/Shell routines.",
       chips: [
@@ -626,9 +636,9 @@ export const translations: Record<Language, Translation> = {
     },
     focus: {
       eyebrow: "01 / Focus",
-      title: "Systems that stay up. With AI where it makes sense.",
+      title: "Stable production systems. With AI where it makes sense.",
       subtitle:
-        "Two sides that complete each other: keeping what is in production running, and using generative AI to solve real business problems.",
+        "Two sides that complete each other: keeping production systems stable, and using generative AI to solve real business problems.",
       cards: [
         {
           id: "ops",
@@ -715,7 +725,7 @@ export const translations: Record<Language, Translation> = {
     },
     work: {
       eyebrow: "03 / Products",
-      title: "Real systems, live.",
+      title: "Real systems, in production.",
       subtitle:
         "SaaS and marketplace products I run in production, with payments, integrations and an operations dashboard.",
       visit: "Open product",
@@ -744,7 +754,7 @@ export const translations: Record<Language, Translation> = {
     },
     stats: {
       eyebrow: "04 / Code",
-      title: "Code you can open.",
+      title: "Public repositories.",
       subtitle:
         "Public projects with fictional data and case studies of the production products. The product code is proprietary.",
       profile: "View GitHub profile",
@@ -803,6 +813,16 @@ export const translations: Record<Language, Translation> = {
             "End-to-end automated tests with Selenium and Python, finding edge cases and regressions, in Agile/Scrum cycles with teams from other countries.",
           tags: ["SELENIUM", "PYTHON", "QA", "E2E", "AGILE"],
           imageKey: "appen",
+        },
+        {
+          id: "sagrada",
+          company: "Colégio Sagrada Família",
+          role: "IT Infrastructure & Systems Analyst",
+          period: "Jan 2020 — Sep 2023 · Arapiraca-AL",
+          description:
+            "Preventive and corrective maintenance of IT infrastructure, technical support for users and systems diagnosis, and management of the network, servers and institutional systems.",
+          tags: ["INFRASTRUCTURE", "TECH SUPPORT", "NETWORKS", "SERVERS"],
+          logoText: "SF",
         },
       ],
       freelance: {

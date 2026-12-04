@@ -32,6 +32,7 @@ const ACCENTS: Record<string, string> = {
   korven: "rgba(43,91,255,0.55)",
   inss: "rgba(46,160,120,0.38)",
   appen: "rgba(90,140,180,0.38)",
+  sagrada: "rgba(90,130,170,0.36)",
   freelance: "rgba(232,168,74,0.34)",
 };
 
@@ -40,6 +41,7 @@ const SCENE_BY_ID: Record<string, SceneId> = {
   korven: "path-korven",
   inss: "path-inss",
   appen: "path-appen",
+  sagrada: "path-sagrada",
   freelance: "path-freelance",
 };
 

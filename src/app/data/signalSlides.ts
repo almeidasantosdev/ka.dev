@@ -63,8 +63,8 @@ export const SIGNAL_SLIDES: SignalSlide[] = [
     eyebrow: { pt: "Repositório", en: "Repository" },
     title: { pt: "Wagoo", en: "Wagoo" },
     summary: {
-      pt: "SaaS para espaços de atendimento, no ar em wagoobot.com. A agenda entra pelo WhatsApp, com sinal e comissões, e a operação acompanha tudo num painel. A rotina que antes ficava em conversa manual passa a ser um fluxo do produto.",
-      en: "SaaS for service spaces, live at wagoobot.com. Scheduling comes in through WhatsApp, with deposits and commissions, and the operation follows everything in a dashboard. The routine that used to live in manual chat becomes a product flow.",
+      pt: "SaaS para espaços de atendimento, em produção em wagoobot.com. A agenda entra pelo WhatsApp, com sinal e comissões, e a operação acompanha tudo num painel. A rotina que antes ficava em conversa manual passa a ser um fluxo do produto.",
+      en: "SaaS for service spaces, in production at wagoobot.com. Scheduling comes in through WhatsApp, with deposits and commissions, and the operation follows everything in a dashboard. The routine that used to live in manual chat becomes a product flow.",
     },
     stack: ["React", "Node.js", "AWS", "Docker"],
     accent: "rgba(46,180,110,0.32)",
@@ -77,8 +77,8 @@ export const SIGNAL_SLIDES: SignalSlide[] = [
     eyebrow: { pt: "Repositório", en: "Repository" },
     title: { pt: "Papufy", en: "Papufy" },
     summary: {
-      pt: "Marketplace B2C de serviços locais, no ar em papufy.com. A pessoa busca por categoria e cidade, publica um pedido de serviço ou um perfil profissional, conversa no chat e acompanha publicações, notificações e carteira. Web e mobile no mesmo produto.",
-      en: "A B2C marketplace for local services, live at papufy.com. People search by category and city, publish a service request or a professional profile, talk in chat, and follow posts, notifications, and a wallet. Web and mobile in the same product.",
+      pt: "Marketplace B2C de serviços locais, em produção em papufy.com. A pessoa busca por categoria e cidade, publica um pedido de serviço ou um perfil profissional, conversa no chat e acompanha publicações, notificações e carteira. Web e mobile no mesmo produto.",
+      en: "A B2C marketplace for local services, in production at papufy.com. People search by category and city, publish a service request or a professional profile, talk in chat, and follow posts, notifications, and a wallet. Web and mobile in the same product.",
     },
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     accent: "rgba(43,91,255,0.5)",

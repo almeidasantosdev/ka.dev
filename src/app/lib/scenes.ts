@@ -17,6 +17,7 @@ export type SceneId =
   | "path-korven"
   | "path-inss"
   | "path-appen"
+  | "path-sagrada"
   | "path-freelance"
   | "certificacoes"
   | "contato";
@@ -171,6 +172,14 @@ export const SCENES: Record<SceneId, SceneTheme> = {
     id: "path-appen",
     bg: "#0a0e14",
     glow: "rgba(90, 140, 180, 0.28)",
+    glowAlt: "rgba(255, 255, 255, 0.07)",
+    name: "",
+    ink: "#eef3f8",
+  },
+  "path-sagrada": {
+    id: "path-sagrada",
+    bg: "#0c1014",
+    glow: "rgba(90, 130, 170, 0.28)",
     glowAlt: "rgba(255, 255, 255, 0.07)",
     name: "",
     ink: "#eef3f8",
