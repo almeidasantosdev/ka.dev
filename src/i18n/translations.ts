@@ -282,7 +282,7 @@ export const translations: Record<Language, Translation> = {
       headline: "Estabilidade em produção",
       headlineAccent: "e IA aplicada a problemas reais de negócio.",
       summary:
-        "Mantenho Wagoo, Papufy, 2A Vendas e Shopwag em produção: incidentes, causa raiz, SQL, integrações de pagamento e um agente de IA com Gemini no WhatsApp. No INSS, suporte técnico, Microsoft 365 e rotinas em Python e Shell.",
+        "Sustento sistemas e aplicações em produção, com monitoramento, resposta a incidentes, análise de causa raiz e otimização de bancos SQL, e desenvolvo soluções com IA generativa que automatizam processos e integram sistemas de negócio.",
       chips: [
         "SQL",
         "Protheus",
@@ -613,7 +613,7 @@ export const translations: Record<Language, Translation> = {
       headline: "Production stability",
       headlineAccent: "and AI applied to real business problems.",
       summary:
-        "I keep Wagoo, Papufy, 2A Vendas and Shopwag running: incidents, root cause, SQL, payment integrations and a Gemini-based AI agent on WhatsApp. At INSS, on-site tech support, Microsoft 365 and Python/Shell routines.",
+        "I support production systems and applications through monitoring, incident response, root cause analysis and SQL database optimization, and I build generative AI solutions that automate processes and integrate business systems.",
       chips: [
         "SQL",
         "Protheus",
